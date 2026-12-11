@@ -1,0 +1,247 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "littlelemon",
+  "resources": [
+    {
+      "_id": "wrk_littlelemon",
+      "_type": "workspace",
+      "name": "Little Lemon API",
+      "parentId": null
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "parentId": "wrk_littlelemon",
+      "data": {
+        "base_url": "http://127.0.0.1:8000",
+        "token": "PASTE_TOKEN_HERE"
+      }
+    },
+    {
+      "_id": "req_00",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Register",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/registration/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"reviewer\",\n  \"email\": \"reviewer@example.com\",\n  \"password\": \"Lemon-pass-2026\"\n}"
+      },
+      "metaSortKey": 0
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Get token",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/api-token-auth/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"reviewer\",\n  \"password\": \"Lemon-pass-2026\"\n}"
+      },
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Menu - list",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/menu/",
+      "headers": [],
+      "authentication": {},
+      "body": {},
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Menu - create",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/menu/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Greek Salad\",\n  \"price\": \"12.50\",\n  \"inventory\": 10\n}"
+      },
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Menu - get one",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/menu/1/",
+      "headers": [],
+      "authentication": {},
+      "body": {},
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Menu - update",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/menu/1/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Greek Salad\",\n  \"price\": \"13.00\",\n  \"inventory\": 8\n}"
+      },
+      "metaSortKey": 5
+    },
+    {
+      "_id": "req_06",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Menu - delete",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/menu/1/",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {},
+      "metaSortKey": 6
+    },
+    {
+      "_id": "req_07",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Bookings - list",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/bookings/",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {},
+      "metaSortKey": 7
+    },
+    {
+      "_id": "req_08",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Bookings - create",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/bookings/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Anna\",\n  \"no_of_guests\": 2,\n  \"booking_date\": \"2026-12-24T19:00:00Z\"\n}"
+      },
+      "metaSortKey": 8
+    },
+    {
+      "_id": "req_09",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Bookings - get one",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/bookings/1/",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {},
+      "metaSortKey": 9
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Bookings - update",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/api/bookings/1/",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Anna\",\n  \"no_of_guests\": 4,\n  \"booking_date\": \"2026-12-24T20:00:00Z\"\n}"
+      },
+      "metaSortKey": 10
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "wrk_littlelemon",
+      "name": "Bookings - delete",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/bookings/1/",
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "prefix": "Token",
+        "token": "{{ _.token }}"
+      },
+      "body": {},
+      "metaSortKey": 11
+    }
+  ]
+}

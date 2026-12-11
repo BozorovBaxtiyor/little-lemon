@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Lemon</title>
+  <link rel="stylesheet" href="{% static 'restaurant/css/style.css' %}">
+</head>
+<body>
+  <header>
+    <h1>Little Lemon</h1>
+    <p class="tagline">Chicago &middot; Mediterranean restaurant</p>
+  </header>
+  <main>
+    <section>
+      <h2>Welcome</h2>
+      <p>We are a family-owned Mediterranean restaurant, focused on traditional
+         recipes served with a modern twist.</p>
+    </section>
+    <section>
+      <h2>API endpoints</h2>
+      <ul>
+        <li><code>POST /api/registration/</code> &mdash; register a user</li>
+        <li><code>POST /api/api-token-auth/</code> &mdash; get a token</li>
+        <li><code>GET/POST /api/menu/</code> &mdash; menu items</li>
+        <li><code>GET/PUT/PATCH/DELETE /api/menu/&lt;id&gt;/</code> &mdash; single menu item</li>
+        <li><code>GET/POST /api/bookings/</code> &mdash; table bookings (token required)</li>
+        <li><code>GET/PUT/PATCH/DELETE /api/bookings/&lt;id&gt;/</code> &mdash; single booking</li>
+      </ul>
+    </section>
+  </main>
+  <footer>&copy; Little Lemon</footer>
+</body>
+</html>
